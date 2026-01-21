@@ -1,0 +1,77 @@
+{
+  "name": "code-generation",
+  "displayName": "Code Generation",
+  "description": "Basic code assistant for create/update/search with a Python backend",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:code-generation.startBackend",
+    "onCommand:code-generation.createFile",
+    "onCommand:code-generation.updateFile",
+    "onCommand:code-generation.searchInWorkspace",
+    "onCommand:code-generation.openChat"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-generation.startBackend",
+        "title": "Code Generation: Start Backend"
+      },
+      {
+        "command": "code-generation.openChat",
+        "title": "Code Generation: Open Chat"
+      },
+      {
+        "command": "code-generation.createFile",
+        "title": "Code Generation: Create File"
+      },
+      {
+        "command": "code-generation.updateFile",
+        "title": "Code Generation: Update File"
+      },
+      {
+        "command": "code-generation.searchInWorkspace",
+        "title": "Code Generation: Search in Workspace"
+      }
+    ],
+    "configuration": {
+      "title": "Code Generation",
+      "properties": {
+        "code-generation.backendPort": {
+          "type": "number",
+          "default": 5050,
+          "description": "Port for the Python backend server"
+        },
+        "code-generation.backendHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host for the Python backend server"
+        },
+        "code-generation.mcpServerUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Optional MCP server URL (leave empty to disable)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.8"
+  }
+}
